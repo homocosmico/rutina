@@ -1,5 +1,5 @@
 // App shell first from the network, from cache when offline. Fonts are cached once.
-const C='rutina-dragon-1',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='rutina-dragon-3',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('rutina-dragon-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
